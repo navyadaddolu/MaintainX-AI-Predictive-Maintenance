@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Machine Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+MaintainX AI
+<a href="/history">Prediction History</a>
+<a href="/logout">Logout</a>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<form action="/predict" method="POST">
+<h2>Select Machine</h2>
+
+
+<select name="machineID" required>
+
+{% for m in machines %}
+<option value="{{m[0]}}">Machine {{m[0]}}</option>
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<button type="submit">Predict Health</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

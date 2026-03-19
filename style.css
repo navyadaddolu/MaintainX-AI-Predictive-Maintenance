@@ -1,0 +1,140 @@
+body{
+font-family:Arial;
+background:#f4f6f9;
+margin:0;
+padding:0;
+}
+
+.container{
+width:90%;
+margin:auto;
+margin-top:40px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:8px;
+box-shadow:0 4px 12px rgba(0, 0, 0, 0.08);
+margin-bottom:20px;
+}
+
+h1,h2{
+color:#2c3e50;
+}
+
+/* Form Inputs */
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:1px solid #dcdcdc;
+}
+
+/* Buttons */
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+font-weight:500;
+}
+
+button:hover{
+background:#1e4fd6;
+}
+
+/* Tables */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+background:white;
+border-radius:6px;
+overflow:hidden;
+}
+
+th{
+padding:12px;
+background:#f1f5f9;
+color:#374151;
+font-weight:bold;
+border-bottom:2px solid #e5e7eb;
+text-align:left;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #eee;
+}
+
+tr:hover{
+background:#f9fafb;
+}
+
+/* Navbar */
+
+.navbar{
+background:#1f2937;
+color:white;
+padding:15px;
+font-weight:500;
+}
+
+.navbar a{
+color:#f1f5f9;
+margin-right:15px;
+text-decoration:none;
+}
+
+.navbar a:hover{
+text-decoration:underline;
+}
+
+/* Risk Indicators */
+
+.risk-status{
+display:inline-flex;
+align-items:center;
+gap:6px;
+}
+
+.risk-circle{
+width:12px;
+height:12px;
+border-radius:50%;
+display:inline-block;
+}
+
+.green{
+background-color:#22c55e;
+}
+
+.orange{
+background-color:#f59e0b;
+}
+
+.red{
+background-color:#ef4444;
+}
+
+.green-text{
+color:#16a34a;
+font-weight:600;
+}
+
+.orange-text{
+color:#d97706;
+font-weight:600;
+}
+
+.red-text{
+color:#dc2626;
+font-weight:600;
+}

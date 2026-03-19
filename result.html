@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prediction Result</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="navbar">
+MaintainX AI
+<a href="/dashboard">Dashboard</a>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Machine Health Report</h2>
+
+<p><b>Health Score:</b> {{health}}%</p>
+
+<p>
+<b>Risk Level:</b>
+<span class="risk-status">
+{% if risk == "Low Risk" %}
+<span class="risk-circle green"></span>
+<span class="risk-text green-text">Low Risk</span>
+{% elif risk == "Medium Risk" %}
+<span class="risk-circle orange"></span>
+<span class="risk-text orange-text">Medium Risk</span>
+{% else %}
+<span class="risk-circle red"></span>
+<span class="risk-text red-text">High Risk</span>
+{% endif %}
+</span>
+</p>
+
+<p><b>Failure Probability:</b> {{current_prob}}</p>
+
+<p><b>Future Failure Probability:</b> {{future_prob}}</p>
+
+<p><b>Recommendation:</b> {{recommendation}}</p>
+<br>
+<button onclick="window.print()" class="btn">Download Report</button>
+
+</div>
+<div class="card">
+
+<h3>Machine Health Trend</h3>
+
+<canvas id="healthChart"></canvas>
+
+</div>
+</div>
+<script>
+
+fetch("/trend/{{machineID}}")
+.then(res => res.json())
+.then(data => {
+if(data.length === 0){
+console.log("No trend data available")
+return
+}
+let health=[]
+let probability=[]
+let time=[]
+
+data.forEach(row=>{
+health.push(row[0])
+probability.push(row[1])
+time.push(row[2])
+})
+
+new Chart(document.getElementById("healthChart"),{
+
+type:"line",
+
+data:{
+labels:time,
+datasets:[
+{
+label:"Health Score",
+data:health,
+borderColor:"green",
+fill:false
+},
+{
+label:"Failure Probability",
+data:probability,
+borderColor:"red",
+fill:false
+}
+]
+}
+
+})
+
+})
+
+</script>
+</body>
+</html>
